@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sujina 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+    font-family: 'Segoe UI', system-ui;
+    overflow: hidden;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.9);
+    border-radius: 26px;
+    padding: 30px 24px;
+    width: min(520px, 92vw);
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,.15);
+    position: relative;
+  }
+
+  h1 {
+    color: #c9184a;
+    font-size: clamp(22px, 4vw, 32px);
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #8a1538;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .name {
+    font-weight: 800;
+    color: #ff4d6d;
+  }
+
+  .buttons {
+    height: 80px;
+    position: relative;
+    margin-top: 18px;
+  }
+
+  button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,.15);
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #no {
+    background: #adb5bd;
+    color: #333;
+    position: absolute;
+    left: 55%;
+    top: 12px;
+  }
+
+  button:active { transform: scale(.95); }
+
+  .hint {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #6c757d;
+  }
+
+  .hidden { display: none; }
+
+  .heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    animation: float 4s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    to {
+      transform: translateY(-120vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="questionCard">
+  <h1 id="typing"></h1>
+  <p>Dear <span class="name">Sujina Shrestha</span> 💕</p>
+
+  <div class="buttons" id="btnBox">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙃</button>
+  </div>
+
+  <div class="hint">Try clicking “No” 😈</div>
+</div>
+
+<div class="card hidden" id="yesCard">
+  <div style="font-size:64px;">💘💖💘</div>
+  <h1>YAYYY!! 😭💗</h1>
+  <p>
+    Thank you for making me the happiest today.<br><br><br>
+    Love You 😘
+  </p>
+</div>
+
+<script>
+const text = "Will you be my Valentine? 💌";
+let i = 0;
+const typingEl = document.getElementById("typing");
+
+function typeText() {
+  if (i < text.length) {
+    typingEl.textContent += text.charAt(i);
+    i++;
+    setTimeout(typeText, 80);
+  }
+}
+typeText();
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const box = document.getElementById("btnBox");
+
+let yesScale = 1;
+let noCount = 0;
+
+const noTexts = [
+  "No 🙃",
+  "Are you sure?",
+  "Think again 😭",
+  "Pleaseee 🥺",
+  "Don’t break my heart 💔",
+  "Last chance 😤",
+  "Okay… rude 😢"
+];
+
+function moveNo() {
+  const w = box.clientWidth - noBtn.clientWidth;
+  const h = box.clientHeight - noBtn.clientHeight;
+  noBtn.style.left = Math.random() * w + "px";
+  noBtn.style.top = Math.random() * h + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("click", () => {
+  noCount++;
+  noBtn.textContent = noTexts[Math.min(noCount, noTexts.length - 1)];
+  yesScale += 0.18;
+  yesBtn.style.transform = `scale(${yesScale})`;
+  moveNo();
+  spawnHeart();
+});
+
+yesBtn.addEventListener("click", () => {
+  document.getElementById("questionCard").classList.add("hidden");
+  document.getElementById("yesCard").classList.remove("hidden");
+  const burst = setInterval(spawnHeart, 120);
+  setTimeout(() => clearInterval(burst), 3000);
+});
+
+function spawnHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = ["💖","💕","💘","💗","💞"][Math.floor(Math.random()*5)];
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 5000);
+}
+</script>
+
+</body>
+</html>
